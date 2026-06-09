@@ -27,6 +27,6 @@ class AdressBook:
         if not self.contacts:
             print("Le carnet d'adresses est vide.")
         else:
-            print("\nListe des contacts :")
-            for i, contact in enumerate(self.contacts, 1):
+            print("\nListe des contacts (triée par ordre alphabétique) :")
+            for i, contact in enumerate(sorted(self.contacts, key=lambda x: x.nom.lower()), 1):
                 print(f"{i}. {contact}")
