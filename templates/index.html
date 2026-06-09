@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Liste des Contacts</h2>
+<form action="{{ url_for('add') }}" method="POST">
+    <input type="text" name="nom" placeholder="Nom" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="numero" placeholder="Téléphone" required>
+    <button type="submit">Ajouter</button>
+</form>
+<hr>
+<ul>
+    {% for c in contacts %}
+        <li>
+            {{ c.nom }} - {{ c.email }} - {{ c.num }}
+            <form action="{{ url_for('delete', nom=c.nom) }}" method="POST" style="display:inline;">
+                <button type="submit">Supprimer</button>
+            </form>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}
