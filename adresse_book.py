@@ -9,14 +9,19 @@ class AdressBook:
         print("Contact ajouté avec succès !")
         return True
 
-    def remove_contact(self, nom: str):
-        for c in self.contacts:
-            if c.nom == nom:
-                self.contacts.remove(c)
-                print("Contact supprimé avec succès !")
-                return True
-        print("Contact introuvable !")
-        return False
+    def remove_contact(self, val_str: str):
+        noms = [n.strip() for n in val_str.split(",")]
+        any_deleted = False
+        for nom in noms:
+            for c in self.contacts:
+                if c.nom == nom:
+                    self.contacts.remove(c)
+                    print(f"Contact '{nom}' supprimé avec succès !")
+                    any_deleted = True
+                    break
+            else:
+                print(f"Contact '{nom}' introuvable !")
+        return any_deleted
 
     def display_contacts(self):
         if not self.contacts:
