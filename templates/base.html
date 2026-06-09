@@ -4,12 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Gestion Contacts{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header>
+        <span>📋 Carnet d'Adresses</span>
         {% if session.get('logged_in') %}
-            <span>Connecté en tant que {{ session['username'] }}</span> | 
-            <a href="{{ url_for('logout') }}">Déconnexion</a>
+            <div>
+                <span>Connecté en tant que {{ session['username'] }}</span> | 
+                <a href="{{ url_for('logout') }}">Déconnexion</a>
+            </div>
         {% endif %}
     </header>
     <main>
