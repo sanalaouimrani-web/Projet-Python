@@ -5,6 +5,10 @@ class AdressBook:
         self.contacts = []
 
     def add_contact(self, contact: Contact):
+        for c in self.contacts:
+            if c.nom == contact.nom or c.num == contact.num:
+                print("Erreur : Un contact avec ce nom ou ce numéro de téléphone existe déjà.")
+                return False
         self.contacts.append(contact)
         print("Contact ajouté avec succès !")
         return True
