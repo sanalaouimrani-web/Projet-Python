@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
+from auth import Authenticator
 
 class LoginWindow:
     def __init__(self, root, on_success):
@@ -7,6 +8,7 @@ class LoginWindow:
         self.root.title("Connexion Administrateur")
         self.root.geometry("300x180")
         self.on_success = on_success
+        self.auth = Authenticator()
         
         frame = tk.Frame(self.root, padx=20, pady=20)
         frame.pack(expand=True, fill=tk.BOTH)
@@ -25,7 +27,7 @@ class LoginWindow:
     def login(self):
         u = self.user_entry.get().strip()
         p = self.pass_entry.get()
-        if u == "admin" and p == "admin":
+        if self.auth.verify_credentials(u, p):
             self.root.destroy()
             self.on_success()
         else:
