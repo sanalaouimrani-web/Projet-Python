@@ -95,7 +95,11 @@ class Contact_GUI:
         else:
             messagebox.showwarning("Attention", "Veuillez sélectionner un contact.")
 
-if __name__ == "__main__":
+def start_gui():
     root = tk.Tk()
     app = Contact_GUI(root)
     root.mainloop()
+
+if __name__ == "__main__":
+    from auth_gui import show_login
+    show_login(start_gui)
