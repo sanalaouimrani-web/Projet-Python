@@ -17,3 +17,11 @@ class AdressBook:
                 return True
         print("Contact introuvable !")
         return False
+
+    def display_contacts(self):
+        if not self.contacts:
+            print("Le carnet d'adresses est vide.")
+        else:
+            print("\nListe des contacts :")
+            for i, contact in enumerate(self.contacts, 1):
+                print(f"{i}. {contact}")
