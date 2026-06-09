@@ -7,7 +7,7 @@ class Contact_GUI:
     def __init__(self, root):
         self.root = root
         self.root.title("Carnet d'Adresses")
-        self.root.geometry("400x450")
+        self.root.geometry("480x450")
         
         self.book = AdressBook()
         
@@ -57,6 +57,9 @@ class Contact_GUI:
         self.btn_afficher = tk.Button(frameB, text="Afficher", command=self.refresh_list)
         self.btn_afficher.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=2)
         
+        self.btn_exporter = tk.Button(frameB, text="Exporter CSV", command=self.export_csv, bg="#FF9800", fg="white")
+        self.btn_exporter.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=2)
+        
         self.refresh_list()
 
     def clear_fields(self):
@@ -94,6 +97,12 @@ class Contact_GUI:
                 self.clear_fields()
         else:
             messagebox.showwarning("Attention", "Veuillez sélectionner un contact.")
+
+    def export_csv(self):
+        if self.book.export_to_csv():
+            messagebox.showinfo("Succès", "Contacts exportés avec succès dans 'contacts.csv' !")
+        else:
+            messagebox.showerror("Erreur", "Échec de l'exportation.")
 
 def start_gui():
     root = tk.Tk()

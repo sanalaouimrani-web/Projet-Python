@@ -1,4 +1,5 @@
 import sqlite3
+import csv
 from contact import Contact
 from database import get_connection
 
@@ -21,7 +22,6 @@ class AdressBook:
             success = False
         finally:
             conn.close()
-        
         if success:
             self.load_contacts()
         return success
@@ -33,7 +33,6 @@ class AdressBook:
         conn.commit()
         success = cursor.rowcount > 0
         conn.close()
-        
         if success:
             self.load_contacts()
         return success
@@ -53,6 +52,18 @@ class AdressBook:
         if not self.contacts:
             print("Le carnet d'adresses est vide.")
         else:
-            print("\nListe des contacts (SQLite) :")
+            print("\nListe des contacts :")
             for i, contact in enumerate(sorted(self.contacts, key=lambda x: x.nom.lower()), 1):
                 print(f"{i}. {contact}")
+
+    def export_to_csv(self, filename="contacts.csv"):
+        self.load_contacts()
+        try:
+            with open(filename, mode='w', newline='', encoding='utf-8') as file:
+                writer = csv.writer(file)
+                writer.writerow(["Nom", "Email", "Téléphone"])
+                for c in self.contacts:
+                    writer.writerow([c.nom, c.email, c.num])
+            return True
+        except Exception:
+            return False
