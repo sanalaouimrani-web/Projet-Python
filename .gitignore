@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+app.db
+contacts.json
+contacts.csv
+.idea/
