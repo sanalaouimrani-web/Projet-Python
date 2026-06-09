@@ -6,6 +6,7 @@ def main():
     while True:
         print("\nMenu :")
         print("  1. Add Contact")
+        print("  2. Remove Contact")
         print("  5. Quit")
         
         choice = input("\nVotre choix : ").strip()
@@ -14,6 +15,9 @@ def main():
             email = input("Email     : ").strip()
             num = input("Téléphone : ").strip()
             book.add_contact(Contact(nom, email, num))
+        elif choice == "2":
+            nom = input("Nom du contact à supprimer : ").strip()
+            book.remove_contact(nom)
         elif choice == "5":
             print("👋 Au revoir !")
             break
