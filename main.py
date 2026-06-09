@@ -22,8 +22,10 @@ def main():
         elif choice == "3":
             book.display_contacts()
         elif choice == "5":
-            print("👋 Au revoir !")
-            break
+            confirm = input("Êtes-vous sûr de vouloir quitter ? (o/n) : ").strip().lower()
+            if confirm == 'o':
+                print("👋 Au revoir !")
+                break
         else:
             print("Choix invalide.")
 
